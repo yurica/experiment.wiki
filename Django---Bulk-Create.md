@@ -91,7 +91,7 @@ def fake_image(count):
     db.session.commit()
 ```
 
-이를 bulk_create를 통해 DJango에서 구현해보자.
+이를 bulk_create를 통해 Django에서 구현해보자.
 bulk_create를 사용한 경우와 사용하지 않은 경우 두 가지로 나누어 구현하고, 소요 시간을 리턴하는 뷰 함수를 구현해 두 가지 방법이 성능상 차이가 있는지 확인해 보았다.
 
 
