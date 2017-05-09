@@ -44,13 +44,13 @@ The **batch_size** parameter controls how many objects are created in single que
 에듀티켓 프로젝트를 진행하며, 예시 이미지를 생성하고 저장하는 코드를 아래와 같이 작성했었다.
 
 ```
-class Image(db.Model):
-    id = db.Column(db.Integer(), primary_key=True)
-    name = db.Column(db.String(64), nullable=False)
-    url = db.Column(db.String(512), nullable=False)
+    class Image(db.Model):
+        id = db.Column(db.Integer(), primary_key=True)
+        name = db.Column(db.String(64), nullable=False)
+        url = db.Column(db.String(512), nullable=False)
 
-    def __str__(self):
-        return self.name
+        def __str__(self):
+            return self.name
 ```
 
 
