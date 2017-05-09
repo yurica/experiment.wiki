@@ -161,7 +161,7 @@ Avg. 0.159567초
 
 Avg. 4.030728초
 
-![참고 이미지](https://photos-2.dropbox.com/t/2/AACgVsOv6SztMo0ae--TQOEzvNnGI5sNPCy2HTqThdiLjA/12/144139413/png/32x32/1/_/1/2/Screenshot%202017-05-09%2016.18.37.png/EODRqW4Yh8gCIAIoAg/3tDYX-_04YFnoKRiHmq2XLtv2dnJkcEOKrtWf3SWuLc?size=1600x1200&size_mode=3)
+[참고 이미지 링크](https://www.dropbox.com/s/q57g5lmv5w3pnxo/Screenshot%202017-05-09%2016.18.37.png?dl=0)
 
 
 ## 결론
