@@ -11,7 +11,7 @@ bulk_create를 처음 본 순간, 메소드 이름으로부터 어떤 역할을 
 Django v1.9의 공식 명세는 bulk_create를 다음과 같이 설명한다.
 
 
-## bulk_create()
+## bulk_create() - Django Official Docs
 
 **bulk_create(objs, batch_size=None)**
 
@@ -29,9 +29,47 @@ This has a number of caveats though:
 The **batch_size** parameter controls how many objects are created in single query. The default is to create all objects in one batch, except for SQLite where the default is such that at most 999 variables per query are used.
 
 
-이를 번역하자면, bulk_create()는 인자로 받은 오브젝트의 리스트를 데이터베이스에 효율적인 방법으로 저장하는 메소드이다. 여기서 효율적인 방법이란 얼마나 많은 오브젝트가 있던 간에 항상 하나의 쿼리로 작업을 수행한다는 것이다.
+## Docs 분석
+
+공식 명세의 핵심 설명 위주로 번역하자면, bulk_create()는 인자로 받은 오브젝트의 리스트를 데이터베이스에 효율적인 방법으로 저장하는 메소드이다. 여기서 효율적인 방법이란 얼마나 많은 오브젝트가 있던 간에 항상 하나의 쿼리로 작업을 수행한다는 것이다. 더불어, bulk_create를 사용할 때 주의할 사항과 batch_size 파라미터로 한 쿼리에 몇 개의 오브젝트를 생성할지 설정할 수 있다고 설명하고 있다.
 
 
 확실히 이러한 구현 방식은 많은 오브젝트를 저장하는데 성능 향상을 가져올 수 있다고 생각한다. 일반적으로 더미 데이터는 수천, 수만개 이상 많은 수를 생성해서 저장해야 하는 경우가 많다. 하지만, 이 데이터별로 하나씩 For문을 돌면서 각각 쿼리를 보낸다면 데이터베이스 서버와 통신하는 부하, 각 insert 시마다 데이터베이스에서 수행하는 작업이 데이터의 개수에 비례해서 수행된다. 하지만, 쿼리를 한 번에 생성해 보낸다면 앞서 말한 작업들을 한번만 수행해도 되기 때문이다.
 
 
+# 실습
+
+## 에듀티켓 프로젝트 예시
+
+에듀티켓 프로젝트를 진행하며, 예시 이미지를 생성하고 저장하는 코드를 아래와 같이 작성했었다.
+
+```
+class Image(db.Model):
+    id = db.Column(db.Integer(), primary_key=True)
+    name = db.Column(db.String(64), nullable=False)
+    url = db.Column(db.String(512), nullable=False)
+
+    def __str__(self):
+        return self.name
+```
+
+
+```
+def generate_image(image_type):
+    '''
+    image_type은 어떤 이미지를 생성할 것인지 지정한다.
+    0 : 대표 이미지
+    1 : 썸네일 이미지
+    '''
+    image = Image()
+    if image_type == 0:
+        image.name = "죽여주는 이야기 대표 이미지 #1"
+        image.url = "https://d13z8hplhnz8gr.cloudfront.net/images/2017-02-28_065529.898513___1_2.jpg"
+    elif image_type == 1:
+        image.name = "죽여주는 이야기 썸네일 이미지"
+        image.url = "https://d13z8hplhnz8gr.cloudfront.net/images/2017-03-04_001307.176124____2.jpg"
+    else:
+        raise Exception("Image type is not valid")
+
+    return image
+```
