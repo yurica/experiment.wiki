@@ -43,6 +43,7 @@ The **batch_size** parameter controls how many objects are created in single que
 
 에듀티켓 프로젝트를 진행하며, 예시 이미지를 생성하고 저장하는 코드를 아래와 같이 작성했었다.
 
+Image Model Code
 ```python
 class Image(db.Model):
     id = db.Column(db.Integer(), primary_key=True)
@@ -53,7 +54,7 @@ class Image(db.Model):
         return self.name
 ```
 
-
+Image Generator Code
 ```python
 def generate_image(image_type):
     '''
@@ -73,3 +74,19 @@ def generate_image(image_type):
 
     return image
 ```
+
+CLI Commands Code
+```python
+@app.cli.command("fake_image")
+@click.option('--count', default=1)
+def fake_image(count):
+    '''
+    count에 지정된 갯수만큼 테스트용 콘텐츠를 만들어준다.
+    '''
+    for _ in range(count):
+        image = generate_image()
+        db.session.add(image)
+    db.session.commit()
+```
+
+이를 bulk_create를 통해 DJango에서 구현해보자.
